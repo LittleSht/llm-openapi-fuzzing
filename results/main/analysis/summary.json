@@ -1,0 +1,128 @@
+{
+ "run": "main",
+ "fake_values": false,
+ "n_trials": 80,
+ "services": [
+  "bookstore",
+  "clinic",
+  "payments",
+  "shipping"
+ ],
+ "repeats_min": 10,
+ "repeats_max": 10,
+ "budget_s": 900,
+ "generator": [
+  "ollama:llama3.1:8b"
+ ],
+ "coverage": {
+  "cov_line": {
+   "diff_pp": 32.5617117447124,
+   "ci_pp": [
+    31.332516569360397,
+    33.7909069200644
+   ],
+   "p": 0.0,
+   "median_baseline": 0.6265060240963856,
+   "median_llm": 0.9603832688409801,
+   "services_sig_llm_better": 4,
+   "services_sig_baseline_better": 0
+  },
+  "cov_branch": {
+   "diff_pp": 52.38636363636365,
+   "ci_pp": [
+    50.80256672948558,
+    53.97016054324172
+   ],
+   "p": 0.0,
+   "median_baseline": 0.35,
+   "median_llm": 0.8465909090909092,
+   "services_sig_llm_better": 4,
+   "services_sig_baseline_better": 0
+  }
+ },
+ "H1": {
+  "services_used": [
+   "bookstore",
+   "clinic",
+   "payments",
+   "shipping"
+  ],
+  "total_baseline": 60,
+  "total_llm": 120,
+  "mean_baseline": 1.5,
+  "mean_llm": 3.0,
+  "model": "Пуассон",
+  "dispersion": 2.6223097274603483e-26,
+  "irr": 1.9999999999997524,
+  "ci": [
+   1.4670443358338003,
+   2.726570630686218
+  ],
+  "p": 1.1660088437979174e-05,
+  "supported": true
+ },
+ "H2": {
+  "validity_baseline": 0.5170818989764929,
+  "ci_baseline": [
+   0.5167688418204133,
+   0.5173787486571108
+  ],
+  "validity_llm": 0.8316106629103981,
+  "ci_llm": [
+   0.831143104631237,
+   0.8320928907889298
+  ],
+  "diff": 0.31452876393390516,
+  "ci_diff": [
+   0.31395585762632516,
+   0.315104741697978
+  ],
+  "supported": true
+ },
+ "H3": {
+  "median_baseline": 0.0,
+  "median_llm": 5.0,
+  "mean_baseline": 0.0,
+  "mean_llm": 4.75,
+  "U": 1600.0,
+  "p": 2e-05,
+  "cliffs_delta": 1.0,
+  "effect": "большой",
+  "supported": true
+ },
+ "TTFB": {
+  "median_baseline_s": 2.48,
+  "median_llm_s": 2.33,
+  "censored_baseline": 0,
+  "censored_llm": 0,
+  "logrank_chi2": 0.7819162858275425,
+  "logrank_p": 0.3765557114912773
+ },
+ "planted": {
+  "n": 17,
+  "found_ever_baseline": 5,
+  "found_ever_llm": 11,
+  "by_depth": {
+   "shallow": {
+    "baseline": 1.0,
+    "llm": 1.0
+   },
+   "medium": {
+    "baseline": 0.0,
+    "llm": 0.6
+   },
+   "deep": {
+    "baseline": 0.0,
+    "llm": 0.42857142857142855
+   }
+  }
+ },
+ "unplanned": [
+  {
+   "service": "shipping",
+   "site": "framework:ValueError",
+   "runs_baseline": 10,
+   "runs_llm": 10
+  }
+ ]
+}

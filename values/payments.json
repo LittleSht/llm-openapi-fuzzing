@@ -1,0 +1,217 @@
+{
+ "service": "payments",
+ "generator": "ollama:llama3.1:8b",
+ "created": "2026-12-09T13:34:06",
+ "model_digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+ "temperature": 0.7,
+ "seed": 42,
+ "inject_probability": 0.8,
+ "operations": {
+  "POST /accounts": {
+   "bodies": [
+    {
+     "owner": "Ivanov Petr Petrovich",
+     "iban": "DE89370400440532013000",
+     "currency": "EUR"
+    },
+    {
+     "owner": "Sergeyev Sergey Nikolaevich",
+     "iban": "GB29WEST12345678901234567",
+     "currency": "GBP"
+    },
+    {
+     "owner": "Maria Ivanova",
+     "iban": "CZ0123000000000001234567890",
+     "currency": "EUR"
+    },
+    {
+     "owner": "Bekzhan Omarov",
+     "iban": "KZ643500000123456789012345",
+     "currency": "KZT"
+    },
+    {
+     "owner": "Dmitriy Kuznetsov",
+     "iban": "RU123123123123123123123",
+     "currency": "RUB"
+    },
+    {
+     "owner": "Anna Petrova",
+     "iban": "CNY1234567890123456",
+     "currency": "CNY"
+    },
+    {
+     "owner": "Pavel Sidorov",
+     "iban": "US1234567890123456",
+     "currency": "USD"
+    },
+    {
+     "owner": "Ekaterina Sergeeva",
+     "iban": "DE89370400440532013000",
+     "currency": "EUR"
+    }
+   ]
+  },
+  "POST /transfers": {
+   "bodies": [
+    {
+     "from_account": 12345,
+     "to_account": 67890,
+     "amount": 12.34,
+     "currency": "EUR",
+     "reference": "Christmas gift"
+    },
+    {
+     "from_account": 12345,
+     "to_account": 67890,
+     "amount": 5.67,
+     "currency": "USD",
+     "reference": "Rent payment"
+    },
+    {
+     "from_account": 67890,
+     "to_account": 12345,
+     "amount": 21.34,
+     "currency": "EUR",
+     "reference": "Utility bill"
+    },
+    {
+     "from_account": 12345,
+     "to_account": 99999,
+     "amount": 10.0,
+     "currency": "EUR",
+     "reference": "New year's gift"
+    },
+    {
+     "from_account": 99999,
+     "to_account": 12345,
+     "amount": 50.0,
+     "currency": "EUR",
+     "reference": "Payment for services"
+    },
+    {
+     "from_account": 12345,
+     "to_account": 67890,
+     "amount": 0.01,
+     "currency": "EUR",
+     "reference": "Small transfer"
+    },
+    {
+     "from_account": 67890,
+     "to_account": 12345,
+     "amount": 123.45,
+     "currency": "USD",
+     "reference": "Large transfer"
+    },
+    {
+     "from_account": 12345,
+     "to_account": 67890,
+     "amount": 12.0,
+     "currency": "EUR",
+     "reference": "Monthly payment"
+    }
+   ]
+  },
+  "GET /accounts/{id}/statement": {
+   "queries": [
+    {
+     "date_from": "2026-01-01",
+     "date_to": "2026-12-09"
+    },
+    {
+     "date_from": "2026-02-01",
+     "date_to": "2026-12-09"
+    },
+    {
+     "date_from": "2025-12-01",
+     "date_to": "2026-12-09"
+    },
+    {
+     "date_from": "2026-10-01",
+     "date_to": "2026-12-09"
+    },
+    {
+     "date_from": "2026-11-01",
+     "date_to": "2026-12-09"
+    },
+    {
+     "date_from": "2026-03-01",
+     "date_to": "2026-12-09"
+    },
+    {
+     "date_from": "2026-06-01",
+     "date_to": "2026-12-09"
+    },
+    {
+     "date_from": "2026-09-01",
+     "date_to": "2026-12-09"
+    }
+   ]
+  },
+  "GET /fx": {
+   "queries": [
+    {
+     "base": "USD",
+     "quote": "EUR"
+    },
+    {
+     "base": "EUR",
+     "quote": "GBP"
+    },
+    {
+     "base": "JPY",
+     "quote": "USD"
+    },
+    {
+     "base": "GBP",
+     "quote": "AUD"
+    },
+    {
+     "base": "AUD",
+     "quote": "CAD"
+    },
+    {
+     "base": "CAD",
+     "quote": "CHF"
+    },
+    {
+     "base": "CHF",
+     "quote": "NOK"
+    },
+    {
+     "base": "NOK",
+     "quote": "SEK"
+    }
+   ]
+  }
+ },
+ "stats": [
+  {
+   "operation": "POST /accounts",
+   "part": "body",
+   "valid": 8,
+   "llm_calls": 1,
+   "seconds": 59.6
+  },
+  {
+   "operation": "POST /transfers",
+   "part": "body",
+   "valid": 8,
+   "llm_calls": 1,
+   "seconds": 72.1
+  },
+  {
+   "operation": "GET /accounts/{id}/statement",
+   "part": "query",
+   "valid": 8,
+   "llm_calls": 1,
+   "seconds": 46.2
+  },
+  {
+   "operation": "GET /fx",
+   "part": "query",
+   "valid": 8,
+   "llm_calls": 1,
+   "seconds": 31.6
+  }
+ ]
+}

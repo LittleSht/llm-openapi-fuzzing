@@ -1,0 +1,19 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama_models:/root/.ollama
+    restart: unless-stopped
+
+  runner:
+    build: .
+    image: api-fuzz-study-runner
+    environment:
+      - OLLAMA_URL=http://ollama:11434
+    volumes:
+      - ./results:/app/results
+      - ./values:/app/values
+      - ./config.json:/app/config.json
+
+volumes:
+  ollama_models:

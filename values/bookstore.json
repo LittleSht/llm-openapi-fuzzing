@@ -1,0 +1,263 @@
+{
+ "service": "bookstore",
+ "generator": "ollama:llama3.1:8b",
+ "created": "2026-12-09T13:28:32",
+ "model_digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+ "temperature": 0.7,
+ "seed": 42,
+ "inject_probability": 0.8,
+ "operations": {
+  "POST /books": {
+   "bodies": [
+    {
+     "isbn": "978-0-306-40615-7",
+     "title": "The Great Gatsby",
+     "price": 15.99,
+     "currency": "USD",
+     "published": "1925-04-10"
+    },
+    {
+     "isbn": "978-5-17-090402-1",
+     "title": "Война и мир",
+     "price": 29.99,
+     "currency": "RUB",
+     "published": "1865-12-15"
+    },
+    {
+     "isbn": "978-0-14-118964-2",
+     "title": "1984",
+     "price": 12.99,
+     "currency": "GBP",
+     "published": "1949-06-08"
+    },
+    {
+     "isbn": "978-3-16-148410-0",
+     "title": "Дон Кихот",
+     "price": 19.99,
+     "currency": "EUR",
+     "published": "1605-05-16"
+    },
+    {
+     "isbn": "978-4-14-001101-1",
+     "title": "Мастер и Маргарита",
+     "price": 24.99,
+     "currency": "JPY",
+     "published": "1940-10-02"
+    },
+    {
+     "isbn": "978-1-000-00001-0",
+     "title": "The Hitchhiker's Guide to the Galaxy",
+     "price": 9.99,
+     "currency": "KZT",
+     "published": "1979-10-26"
+    },
+    {
+     "isbn": "978-0-306-40615-7",
+     "title": "The Great Gatsby",
+     "price": 19.99,
+     "currency": "USD",
+     "published": "1925-04-10"
+    },
+    {
+     "isbn": "978-5-17-009714-4",
+     "title": "Путешествия Гулливера",
+     "price": 129.99,
+     "currency": "RUB",
+     "published": "1726-10-08"
+    }
+   ]
+  },
+  "GET /books": {
+   "queries": [
+    {
+     "limit": 0,
+     "offset": 0
+    },
+    {
+     "limit": 100,
+     "offset": 0
+    },
+    {
+     "limit": 10,
+     "offset": 0
+    },
+    {
+     "limit": 50,
+     "offset": 20
+    },
+    {
+     "limit": 25,
+     "offset": 15
+    },
+    {
+     "limit": 0,
+     "offset": 10
+    },
+    {
+     "limit": 5,
+     "offset": 50
+    },
+    {
+     "limit": 25,
+     "offset": 0
+    }
+   ]
+  },
+  "GET /books/search": {
+   "queries": [
+    {
+     "q": "Мастер и Маргарита"
+    },
+    {
+     "q": "Путешествия Гулливера"
+    },
+    {
+     "q": "Власть и слава"
+    },
+    {
+     "q": "Война и мир"
+    },
+    {
+     "q": "Дон Кихот"
+    },
+    {
+     "q": "Гарри Поттер и Философский камень"
+    },
+    {
+     "q": "Власть денег"
+    },
+    {
+     "q": "История одной любви"
+    }
+   ]
+  },
+  "POST /books/{id}/restock": {
+   "bodies": [
+    {
+     "quantity": 5000
+    },
+    {
+     "quantity": 10000
+    },
+    {
+     "quantity": 1234
+    },
+    {
+     "quantity": 9876
+    },
+    {
+     "quantity": 500
+    },
+    {
+     "quantity": 9999
+    },
+    {
+     "quantity": 1
+    },
+    {
+     "quantity": 100
+    }
+   ]
+  },
+  "PUT /books/{id}/price": {
+   "bodies": [
+    {
+     "discount_percent": 15
+    },
+    {
+     "discount_percent": 50
+    },
+    {
+     "discount_percent": 0
+    },
+    {
+     "discount_percent": 80
+    },
+    {
+     "discount_percent": 30
+    },
+    {
+     "discount_percent": 70
+    },
+    {
+     "discount_percent": 40
+    },
+    {
+     "discount_percent": 20
+    }
+   ]
+  },
+  "GET /books/{id}/price": {
+   "queries": [
+    {
+     "to": "USD"
+    },
+    {
+     "to": "EUR"
+    },
+    {
+     "to": "GBP"
+    },
+    {
+     "to": "JPY"
+    },
+    {
+     "to": "RUB"
+    },
+    {
+     "to": "CNY"
+    },
+    {
+     "to": "AUD"
+    },
+    {
+     "to": "CAD"
+    }
+   ]
+  }
+ },
+ "stats": [
+  {
+   "operation": "POST /books",
+   "part": "body",
+   "valid": 8,
+   "llm_calls": 2,
+   "seconds": 241.8
+  },
+  {
+   "operation": "GET /books",
+   "part": "query",
+   "valid": 8,
+   "llm_calls": 2,
+   "seconds": 48.1
+  },
+  {
+   "operation": "GET /books/search",
+   "part": "query",
+   "valid": 8,
+   "llm_calls": 1,
+   "seconds": 27.5
+  },
+  {
+   "operation": "POST /books/{id}/restock",
+   "part": "body",
+   "valid": 8,
+   "llm_calls": 2,
+   "seconds": 36.9
+  },
+  {
+   "operation": "PUT /books/{id}/price",
+   "part": "body",
+   "valid": 8,
+   "llm_calls": 1,
+   "seconds": 22.7
+  },
+  {
+   "operation": "GET /books/{id}/price",
+   "part": "query",
+   "valid": 8,
+   "llm_calls": 1,
+   "seconds": 22.0
+  }
+ ]
+}

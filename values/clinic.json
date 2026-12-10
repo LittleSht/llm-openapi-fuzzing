@@ -1,0 +1,142 @@
+{
+ "service": "clinic",
+ "generator": "ollama:llama3.1:8b",
+ "created": "2026-12-09T13:30:36",
+ "model_digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+ "temperature": 0.7,
+ "seed": 42,
+ "inject_probability": 0.8,
+ "operations": {
+  "POST /appointments": {
+   "bodies": [
+    {
+     "patient_email": "patient1@example.com",
+     "doctor_id": "DR-0001",
+     "date": "2026-12-10",
+     "time": "09:00"
+    },
+    {
+     "patient_email": "patient2@example.com",
+     "doctor_id": "DR-0002",
+     "date": "2026-12-12",
+     "time": "09:30"
+    },
+    {
+     "patient_email": "patient3@example.com",
+     "doctor_id": "DR-0003",
+     "date": "2026-12-11",
+     "time": "10:00"
+    },
+    {
+     "patient_email": "patient4@example.com",
+     "doctor_id": "DR-0004",
+     "date": "2026-12-13",
+     "time": "16:30"
+    },
+    {
+     "patient_email": "patient5@example.com",
+     "doctor_id": "DR-0005",
+     "date": "2026-12-14",
+     "time": "17:00"
+    },
+    {
+     "patient_email": "patient6@example.com",
+     "doctor_id": "DR-0001",
+     "date": "2026-12-15",
+     "time": "09:00"
+    },
+    {
+     "patient_email": "patient7@example.com",
+     "doctor_id": "DR-0002",
+     "date": "2026-12-16",
+     "time": "09:30"
+    },
+    {
+     "patient_email": "patient8@example.com",
+     "doctor_id": "DR-0003",
+     "date": "2026-12-17",
+     "time": "10:00"
+    }
+   ]
+  },
+  "PATCH /appointments/{id}": {
+   "bodies": [
+    {
+     "date": "2027-01-01"
+    },
+    {
+     "date": "2026-12-10"
+    },
+    {
+     "date": "2026-12-23"
+    },
+    {
+     "date": "2026-12-26"
+    },
+    {
+     "date": "2027-01-15"
+    },
+    {
+     "date": "2027-01-22"
+    },
+    {
+     "date": "2027-02-01"
+    },
+    {
+     "date": "2027-02-20"
+    }
+   ]
+  },
+  "GET /doctors": {
+   "queries": [
+    {
+     "specialty": "cardiology"
+    },
+    {
+     "specialty": "dermatology"
+    },
+    {
+     "specialty": "neurology"
+    },
+    {
+     "specialty": "oncology"
+    },
+    {
+     "specialty": "ophthalmology"
+    },
+    {
+     "specialty": "orthopedics"
+    },
+    {
+     "specialty": "pediatrics"
+    },
+    {
+     "specialty": "psychiatry"
+    }
+   ]
+  }
+ },
+ "stats": [
+  {
+   "operation": "POST /appointments",
+   "part": "body",
+   "valid": 8,
+   "llm_calls": 1,
+   "seconds": 72.2
+  },
+  {
+   "operation": "PATCH /appointments/{id}",
+   "part": "body",
+   "valid": 8,
+   "llm_calls": 1,
+   "seconds": 27.8
+  },
+  {
+   "operation": "GET /doctors",
+   "part": "query",
+   "valid": 8,
+   "llm_calls": 1,
+   "seconds": 24.3
+  }
+ ]
+}

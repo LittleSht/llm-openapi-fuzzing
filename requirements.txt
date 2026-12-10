@@ -1,0 +1,12 @@
+schemathesis==4.35.2
+fastapi==0.166.0
+uvicorn==0.54.0
+pydantic==2.13.5
+coverage==7.18.0
+requests==2.34.2
+jsonschema==4.26.0
+numpy==2.5.3
+scipy==1.18.1
+pandas==3.0.5
+statsmodels==0.15.0
+matplotlib==3.11.2

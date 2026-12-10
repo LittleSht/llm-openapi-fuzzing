@@ -1,0 +1,14 @@
+{
+  "services": ["bookstore", "clinic", "payments", "shipping"],
+  "arms": ["baseline", "llm"],
+  "repeats": 10,
+  "budget_seconds": 900,
+  "parallel": 4,
+  "inject_probability": 0.8,
+  "ollama_url": "http://ollama:11434",
+  "model": "llama3.1:8b",
+  "examples_per_operation": 8,
+  "llm_temperature": 0.7,
+  "llm_seed": 42,
+  "smoke": {"budget_seconds": 30, "repeats": 1}
+}

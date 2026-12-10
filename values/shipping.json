@@ -1,0 +1,107 @@
+{
+ "service": "shipping",
+ "generator": "ollama:llama3.1:8b",
+ "created": "2026-12-09T13:35:33",
+ "model_digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+ "temperature": 0.7,
+ "seed": 42,
+ "inject_probability": 0.8,
+ "operations": {
+  "POST /shipments": {
+   "bodies": [
+    {
+     "country": "US",
+     "postal_code": "12345",
+     "weight_kg": 30.5,
+     "service": "standard"
+    },
+    {
+     "country": "KZ",
+     "postal_code": "050000",
+     "weight_kg": 45.2,
+     "service": "express"
+    },
+    {
+     "country": "DE",
+     "postal_code": "10117",
+     "weight_kg": 17.8,
+     "service": "standard"
+    },
+    {
+     "country": "GB",
+     "postal_code": "EC2V 6HJ",
+     "weight_kg": 25.1,
+     "service": "express"
+    },
+    {
+     "country": "FR",
+     "postal_code": "75001",
+     "weight_kg": 41.9,
+     "service": "standard"
+    },
+    {
+     "country": "RU",
+     "postal_code": "101000",
+     "weight_kg": 60.3,
+     "service": "express"
+    },
+    {
+     "country": "CN",
+     "postal_code": "100026",
+     "weight_kg": 12.5,
+     "service": "standard"
+    },
+    {
+     "country": "JP",
+     "postal_code": "100-0011",
+     "weight_kg": 49.8,
+     "service": "express"
+    }
+   ]
+  },
+  "GET /rates": {
+   "queries": [
+    {
+     "weight_kg": 20
+    },
+    {
+     "weight_kg": 10.5
+    },
+    {
+     "weight_kg": 50
+    },
+    {
+     "weight_kg": 0.5
+    },
+    {
+     "weight_kg": 69.9
+    },
+    {
+     "weight_kg": 30
+    },
+    {
+     "weight_kg": 25.7
+    },
+    {
+     "weight_kg": 45.2
+    }
+   ]
+  }
+ },
+ "stats": [
+  {
+   "operation": "POST /shipments",
+   "part": "body",
+   "valid": 8,
+   "llm_calls": 1,
+   "seconds": 61.8
+  },
+  {
+   "operation": "GET /rates",
+   "part": "query",
+   "valid": 8,
+   "llm_calls": 1,
+   "seconds": 25.7
+  }
+ ]
+}
